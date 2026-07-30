@@ -1,0 +1,289 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://craft-village-heritage-tourism/schemas",
+  "title": "Craft-Village Heritage Tourism and Living Culture Schemas",
+  "description": "JSON schemas for validation of system components",
+  "definitions": {
+    "SkillInput": {
+      "type": "object",
+      "required": ["skill_name", "context"],
+      "properties": {
+        "skill_name": {"type": "string", "description": "Target skill name"},
+        "parameters": {"type": "object", "description": "Skill-specific parameters"},
+        "context": {
+          "type": "object",
+          "required": ["execution_id", "language"],
+          "properties": {
+            "execution_id": {"type": "string", "description": "Unique execution identifier"},
+            "language": {"type": "string", "enum": ["en", "vi"], "description": "Output language"},
+            "degradation_level": {"type": "integer", "minimum": 0, "maximum": 4, "description": "Current degradation level"},
+            "metadata": {"type": "object", "description": "Additional context metadata"}
+          }
+        }
+      }
+    },
+    "SkillOutput": {
+      "type": "object",
+      "required": ["success", "skill_name", "result", "timestamp"],
+      "properties": {
+        "success": {"type": "boolean", "description": "Whether execution succeeded"},
+        "skill_name": {"type": "string", "description": "Name of executed skill"},
+        "result": {
+          "type": "object",
+          "required": ["data", "metadata"],
+          "properties": {
+            "data": {"description": "Skill-specific result data"},
+            "metadata": {"type": "object", "description": "Execution metadata"}
+          }
+        },
+        "gates_passed": {"type": "array", "items": {"type": "string"}, "description": "Quality gates that passed"},
+        "gates_failed": {"type": "array", "items": {"type": "string"}, "description": "Quality gates that failed"},
+        "execution_time_ms": {"type": "number", "description": "Execution time in milliseconds"},
+        "timestamp": {"type": "string", "format": "date-time", "description": "ISO 8601 timestamp"}
+      }
+    },
+    "RequirementsOutput": {
+      "type": "object",
+      "required": ["object", "scope", "language"],
+      "properties": {
+        "object": {"type": "string", "description": "Object of analysis"},
+        "scope": {"type": "string", "description": "Analysis scope"},
+        "timeframe": {"type": "string", "description": "Analysis timeframe"},
+        "available_inputs": {"type": "array", "description": "Available input data"},
+        "target_audience": {"type": "string", "description": "Target audience for output"},
+        "language": {"type": "string", "enum": ["en", "vi"], "description": "Output language"},
+        "analysis_type": {"type": "string", "description": "Type of analysis"}
+      }
+    },
+    "EvidenceBundle": {
+      "type": "object",
+      "required": ["current_data", "authoritative_docs", "sources"],
+      "properties": {
+        "current_data": {"type": "array", "description": "Current data and parameters"},
+        "authoritative_docs": {"type": "array", "description": "Authoritative documents"},
+        "recent_news": {"type": "array", "description": "Recent developments"},
+        "reference_benchmarks": {"type": "array", "description": "Reference benchmarks"},
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url", "date"],
+            "properties": {
+              "url": {"type": "string"},
+              "date": {"type": "string"},
+              "tier": {"type": "integer", "minimum": 1, "maximum": 4}
+            }
+          },
+          "description": "Source metadata"
+        }
+      }
+    },
+    "CraftVillageAnalysis": {
+      "type": "object",
+      "required": ["village_profile", "authentic_experiences", "carrying_capacity", "community_benefit_ip"],
+      "properties": {
+        "village_profile": {
+          "type": "object",
+          "required": ["village", "craft"],
+          "properties": {
+            "village": {"type": "string"},
+            "craft": {"type": "string"},
+            "heritage_lineage": {"type": "string"},
+            "active_artisans": {"type": "integer", "minimum": 0},
+            "working_workshops": {"type": "integer", "minimum": 0}
+          }
+        },
+        "authentic_experiences": {
+          "type": "object",
+          "description": "Experience design plan from experience_design tool",
+          "properties": {
+            "modules": {"type": "array"},
+            "interpretation_hooks": {"type": "array", "items": {"type": "string"}},
+            "staging": {"type": "object"}
+          }
+        },
+        "interpretation_storytelling": {"type": "array", "items": {"type": "string"}},
+        "community_benefit_ip": {
+          "type": "object",
+          "required": ["composite_score"],
+          "properties": {
+            "composite_score": {"type": "number", "minimum": 0, "maximum": 10},
+            "verdict": {"type": "string", "enum": ["Strong", "Moderate", "Weak"]},
+            "breakdown": {"type": "object"},
+            "remediation_flags": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "carrying_capacity": {
+          "type": "object",
+          "required": ["recommended_daily_cap"],
+          "properties": {
+            "physical_carrying_capacity": {"type": "number"},
+            "real_carrying_capacity": {"type": "number"},
+            "ecological_carrying_capacity": {"type": "number"},
+            "recommended_daily_cap": {"type": "integer", "minimum": 0},
+            "sustainability_verdict": {"type": "string", "enum": ["Sustainable Plan", "Conditional (capacity)", "Over-Commercialization Risk"]}
+          }
+        },
+        "sustainability_marketing": {"type": "object"},
+        "scenarios": {
+          "type": "object",
+          "required": ["best", "base", "worst"],
+          "properties": {
+            "best": {"type": "object"},
+            "base": {"type": "object"},
+            "worst": {"type": "object"}
+          }
+        }
+      }
+    },
+    "KnowledgeEvidence": {
+      "type": "object",
+      "required": ["citations", "coverage_rating"],
+      "properties": {
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["author", "year", "title", "venue", "doi_or_url", "tier", "relevance", "key_finding"],
+            "properties": {
+              "author": {"type": "string"},
+              "year": {"type": "integer"},
+              "title": {"type": "string"},
+              "venue": {"type": "string"},
+              "doi_or_url": {"type": "string"},
+              "tier": {"type": "integer", "minimum": 1, "maximum": 4},
+              "relevance": {"type": "string", "enum": ["High", "Medium", "Low"]},
+              "key_finding": {"type": "string"}
+            }
+          }
+        },
+        "gaps": {"type": "array", "items": {"type": "string"}, "description": "Knowledge gaps identified"},
+        "coverage_rating": {"type": "string", "enum": ["Strong", "Moderate", "Weak"], "description": "Overall evidence coverage"}
+      }
+    },
+    "AdvisoryConclusion": {
+      "type": "object",
+      "required": ["conclusion", "disclosure"],
+      "properties": {
+        "conclusion": {
+          "type": "string",
+          "enum": ["Sustainable Plan", "Conditional (capacity)", "Over-Commercialization Risk", "Inconclusive"],
+          "description": "Final conclusion category"
+        },
+        "scenarios": {
+          "type": "object",
+          "required": ["best", "base", "worst"],
+          "properties": {
+            "best": {"type": "object"},
+            "base": {"type": "object"},
+            "worst": {"type": "object"}
+          }
+        },
+        "key_risks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["risk", "probability", "impact"],
+            "properties": {
+              "risk": {"type": "string"},
+              "probability": {"type": "string"},
+              "impact": {"type": "string"},
+              "mitigation": {"type": "string"}
+            }
+          }
+        },
+        "evidence_chain": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["claim", "source"],
+            "properties": {
+              "claim": {"type": "string"},
+              "source": {"type": "string"}
+            }
+          }
+        },
+        "remediation": {"type": "array", "items": {"type": "string"}, "description": "Recommended remediation steps"},
+        "disclosure": {"type": "string", "description": "Mandatory disclosure notice"}
+      }
+    },
+    "LogEntry": {
+      "type": "object",
+      "required": ["timestamp", "level", "category", "message"],
+      "properties": {
+        "timestamp": {"type": "string", "format": "date-time", "description": "Log entry timestamp"},
+        "level": {"type": "string", "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"], "description": "Log level"},
+        "category": {"type": "string", "enum": ["system", "skill", "subskill", "gate", "data", "knowledge", "error", "performance", "degradation", "api", "llm"], "description": "Log category"},
+        "message": {"type": "string", "description": "Log message"},
+        "context": {"type": "object", "description": "Additional context"},
+        "source": {"type": "string", "description": "Log source"},
+        "execution_id": {"type": "string", "description": "Execution identifier"},
+        "duration_ms": {"type": "number", "description": "Duration in milliseconds"}
+      }
+    },
+    "ToolParameter": {
+      "type": "object",
+      "required": ["name", "type", "description"],
+      "properties": {
+        "name": {"type": "string", "description": "Parameter name"},
+        "type": {"type": "string", "enum": ["string", "integer", "float", "boolean", "array", "object", "any"], "description": "Parameter data type"},
+        "description": {"type": "string", "description": "Parameter description"},
+        "required": {"type": "boolean", "description": "Whether parameter is required"},
+        "default": {"description": "Default value"},
+        "enum": {"type": "array", "description": "Allowed values"},
+        "min": {"type": "number", "description": "Minimum value"},
+        "max": {"type": "number", "description": "Maximum value"},
+        "pattern": {"type": "string", "description": "Regex pattern for validation"}
+      }
+    },
+    "ToolSchema": {
+      "type": "object",
+      "required": ["name", "description", "category", "parameters"],
+      "properties": {
+        "name": {"type": "string", "description": "Tool name"},
+        "description": {"type": "string", "description": "Tool description"},
+        "category": {"type": "string", "enum": ["data_fetch", "data_process", "knowledge_query", "analysis", "validation", "output", "system"], "description": "Tool category"},
+        "parameters": {"type": "array", "items": {"$ref": "#/definitions/ToolParameter"}, "description": "Tool parameters"},
+        "returns": {"type": "string", "description": "Return type description"},
+        "examples": {"type": "array", "description": "Usage examples"},
+        "version": {"type": "string", "description": "Tool version"},
+        "deprecated": {"type": "boolean", "description": "Whether tool is deprecated"},
+        "timeout_seconds": {"type": "integer", "description": "Timeout in seconds"},
+        "max_retries": {"type": "integer", "description": "Maximum retry attempts"}
+      }
+    },
+    "ToolResult": {
+      "type": "object",
+      "required": ["success"],
+      "properties": {
+        "success": {"type": "boolean", "description": "Whether execution succeeded"},
+        "data": {"description": "Result data"},
+        "error": {"type": "string", "description": "Error message if failed"},
+        "metadata": {"type": "object", "description": "Execution metadata"},
+        "execution_time_ms": {"type": "number", "description": "Execution time in milliseconds"},
+        "tokens_used": {"type": "integer", "description": "Tokens consumed"}
+      }
+    },
+    "QualityGate": {
+      "type": "object",
+      "required": ["id", "check", "enforcement"],
+      "properties": {
+        "id": {"type": "string", "description": "Gate identifier"},
+        "check": {"type": "string", "description": "Gate condition check"},
+        "auto_fix": {"type": "string", "description": "Auto-fix procedure"},
+        "enforcement": {"type": "string", "description": "Enforcement logic"},
+        "max_retries": {"type": "integer", "default": 2, "description": "Maximum retry attempts"}
+      }
+    },
+    "DegradationLevel": {
+      "type": "object",
+      "required": ["level", "condition", "behavior"],
+      "properties": {
+        "level": {"type": "integer", "minimum": 0, "maximum": 4, "description": "Degradation level"},
+        "condition": {"type": "string", "description": "Condition for this level"},
+        "behavior": {"type": "string", "description": "System behavior at this level"},
+        "quality": {"type": "string", "enum": ["High", "Good", "Fair", "Poor", "Unusable"], "description": "Output quality rating"}
+      }
+    }
+  }
+}

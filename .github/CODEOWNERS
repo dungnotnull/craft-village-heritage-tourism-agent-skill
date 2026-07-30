@@ -1,0 +1,32 @@
+# Code Owners
+
+This file defines who owns which files in the repository. Code owners are automatically requested for review when pull requests change files they own.
+
+## Project Leads
+* @project-lead
+
+## Core Team Areas
+/config/ @config-maintainer
+scripts/ @devops-maintainer
+/skills/ @skill-lead @core-team
+*.md @documentation-lead
+/tools/ @tool-maintainer
+/tests/ @qa-lead
+/references/ @domain-lead
+/assets/ @architecture-lead
+
+## Documentation
+README.md @documentation-lead
+CONTRIBUTING.md @documentation-lead
+CODE_OF_CONDUCT.md @community-manager
+SECURITY.md @security-lead
+
+## Configuration Files
+requirements.txt @project-lead @config-maintainer
+.gitignore @project-lead
+
+## GitHub Configuration
+.github/ @community-manager @project-lead
+
+## Default Owners
+* @project-lead
